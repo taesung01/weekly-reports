@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>📊 [AX Insight팀] 주간 SNS 트렌드 리포트 (12월 2주차)</title>
+      <style>
+        /* 이전과 동일한 스타일 */
+        body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; margin: 0; padding: 0; background-color: #f4f7f9; color: #333; }
+        .container { max-width: 800px; margin: 20px auto; background-color: #f4f7f9; padding: 15px; border-radius: 10px; }
+        .card { background-color: #ffffff; padding: 25px 30px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e0e6ed; border-left: 6px solid; }
+        .card-insight { border-left-color: #ff6f61; } .card-top-content { border-left-color: #4a90e2; }
+        .card-analysis { border-left-color: #50c878; } .card-charts { border-left-color: #8e44ad; }
+        .card-comment { border-left-color: #f1c40f; } .card-suggestion { border-left-color: #1abc9c; }
+        .card-competitor-summary { border-left-color: #fd7e14; } /* 경쟁사 요약 주황색 */
+
+        /* 새로운 스타일 추가 */
+        .report-title-box {
+          background-color: #e0f2f7; /* 연한 파란색 */
+          padding: 15px;
+          border-radius: 8px;
+          text-align: center;
+          margin-bottom: 20px;
+        }
+        .report-title {
+          color: #2c3e50;
+          font-size: 26px;
+          font-weight: 700;
+          margin: 0;
+        }
+
+        h3 { color: #ffffff; background-color: #5d6d7e; padding: 10px 15px; margin: -25px -30px 20px -30px; border-radius: 8px 8px 0 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; }
+        .card-insight h3 { background-color: #ff6f61; } .card-top-content h3 { background-color: #4a90e2; }
+        .card-analysis h3 { background-color: #50c878; } .card-charts h3 { background-color: #8e44ad; }
+        .card-comment h3 { background-color: #f1c40f; color: #555;} .card-suggestion h3 { background-color: #1abc9c; }
+        .card-competitor-summary h3 { background-color: #fd7e14; } /* 경쟁사 요약 주황색 */
+
+        h4 { font-size: 16px; margin: 25px 0 12px 0; color: #ffffff; font-weight: 600; border-bottom: none; padding: 8px 15px; background-color: #a5b1c2; border-radius: 6px 6px 0 0;} /* h4 스타일 개선 */
+        p, li, td, th { font-size: 14px; color: #495057; line-height: 1.75; }
+        ul { list-style-type: none; padding: 0; margin: 0; }
+        .subsection-content { background-color: #ffffff; padding: 15px 20px; border-radius: 0 0 6px 6px; border: 1px solid #e0e6ed; border-top: none; margin-bottom: 25px; margin-top: -12px;} /* 서브섹션 박스 */
+        .subsection-content ul { padding-left: 0px;} /* 내부 ul 패딩 제거 */
+        li { margin-bottom: 15px; padding: 10px 0 10px 20px; position: relative; border-bottom: 1px solid #f1f3f5;}
+        li:last-child { border-bottom: none; margin-bottom: 0;}
+        li::before { content: '✔'; color: #3498db; position: absolute; left: 0; top: 11px; font-size: 14px; font-weight: bold; }
+
+        a { color: #2980b9; text-decoration: none; font-weight: 500; } a:hover { text-decoration: underline; color: #1f618d; }
+        .greeting, .closing { text-align: left; font-size: 14px; margin-bottom: 25px; line-height: 1.7; }
+        .closing { margin-top: 30px; font-size: 12px; border-top: 1px solid #d5dbdb; padding-top: 20px; color: #7f8c8d; }
+        .footer { text-align: center; color: #aab7c4; font-size: 11px; margin-top: 30px; }
+        .highlight { background-color: #fef9e7; padding: 2px 5px; border-radius: 4px; font-weight: 600; color: #b7950b; border: 1px solid #fdeca6;}
+        .sub-link-box { background-color: #eafaf1; padding: 12px 18px; border-radius: 6px; margin: 15px 0 20px 0; font-size: 13px; border: 1px solid #a3e4d7; }
+        .sub-link-box a { color: #16a085; font-weight: 600;}
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 15px; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; }
+        th, td { border-bottom: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-size: 13px; vertical-align: top; } /* vertical-align 추가 */
+        td:first-child { color: #333; font-weight: 500;}
+        th { background-color: #f1f3f5; font-weight: 600; color: #495057; border-top: none; border-bottom-width: 2px;}
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background-color: #f8f9fa; }
+        .table-caption { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #34495e; }
+        .ai-comment { background-color: #f8f9fa; border-left: 4px solid #adb5bd; padding: 12px 18px; margin-top: 18px; font-size: 13px; border-radius: 4px; line-height: 1.65; color: #495057; }
+        .emoji { font-size: 1.1em; margin-right: 10px; vertical-align: -1px; }
+        .small-text { font-size: 12px; color: #868e96; margin-top: 6px; display: block; }
+        .keyword-tag { background-color: #e9ecef; padding: 4px 10px; border-radius: 15px; font-size: 12px; margin-right: 6px; display: inline-block; margin-bottom: 6px; color: #495057; border: 1px solid #ced4da;}
+        /* 댓글 시각화 스타일 */
+        .sentiment-bar-container { display: flex; height: 22px; border-radius: 5px; overflow: hidden; margin-bottom: 8px; border: 1px solid #ced4da; background-color: #e9ecef; }
+        .sentiment-bar { display: flex; align-items: center; justify-content: center; font-size: 11px; color: white; font-weight: 600; text-shadow: 1px 1px 1px rgba(0,0,0,0.2); }
+        .sentiment-positive { background-color: #2ecc71; } /* 초록 */
+        .sentiment-neutral { background-color: #f39c12; color: #fff;} /* 주황 */
+        .sentiment-negative { background-color: #e74c3c; } /* 빨강 */
+        .comment-list { list-style-type: decimal; padding-left: 20px; margin-top: 8px; }
+        .comment-list li { margin-bottom: 8px; padding-left: 8px; border-bottom: none; line-height: 1.6; }
+        .comment-list li::before { content: counter(list-item) ". "; counter-increment: list-item; position: absolute; left: -5px; top: 1px; color: #95a5a6; font-size: 13px; font-weight: normal;}
+        .ref-video-link { font-size: 11px; color: #7f8c8d; margin-left: 5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; } /* 관련 영상 링크 스타일 */
+
+      </style></head><body><div class="container">
+        <div class="report-title-box">
+          <h2 class="report-title">📊 [AX Insight팀] 주간 SNS 트렌드 리포트 (12월 2주차)</h2>
+        </div>
+        <p class="greeting">안녕하세요, AX Insight팀 SNS 탐정입니다! 🕵️<br>지난주 유튜브와 인스타그램에서 뜨거웠던 콘텐츠와 트렌드를 파헤쳐 왔어요!<br>주간 SNS 트렌드가 어땠는지 LG전자와 경쟁사의 주요 움직임을 함께 살펴보시죠~</p>
+
+        <div class="card card-insight"><h3><span class="emoji">⚡</span>금주의 인사이트</h3><p>전자/IT 인기 유튜버들의 유튜브 데이터를 분석한 결과, 가장 높은 조회수를 기록한 YouTube 영상의 제목은 "4만원에 이걸 살 수 있다고요?? 요즘 유행(?) 한다는 토스 단말기 마개조하기 ㅋㅋ"이며 조회수는 1,111,073회입니다. 
+이번 주 IT 유튜버 콘텐츠는 저가형 제품 개조와 생활 밀착형 IT 기기 활용 콘텐츠가 압도적인 조회수를 기록하며, 소비자들이 프리미엄 제품보다 가성비와 재미 요소를 더 중요하게 생각하는 트렌드를 명확히 보여주었습니다. 
+LG전자는 이러한 트렌드에 대응해 LG그램과 LG 스탠바이미 같은 제품을 저가 개조나 생활 밀착형 콘텐츠로 재해석한 유튜버 협업 캠페인을 즉시 기획해야 합니다. 
+인스타그램 참여도는 총 382,726 좋아요로 양호하나, 경쟁사인 삼성전자와 애플의 유튜브 콘텐츠량(134개)이 LG를 크게 앞서고 있어 브랜드 영향력에서 열위를 보이고 있습니다. 
+따라서 LG전자는 인기 IT 유튜버 5~7명과 장기 파트너십을 맺고, ‘LG 제품을 가장 재미있게 개조하는 방법’ 시리즈를 공동 제작하여 참여도와 바이럴 효과를 동시에 높여야 합니다. 
+경쟁사인 삼성전자와 다이슨이 생활가전과 모바일의 크로스오버 콘텐츠를 강화하는 가운데, LG는 ‘ThinQ+그램’ 연계 생활 밀착형 콘텐츠로 차별화된 전략을 수립할 필요가 있습니다. 
+이러한 실행 중심 전략을 통해 LG전자는 단순 제품 홍보를 넘어 소비자 일상 속 자연스러운 브랜드 경험을 확대할 수 있을 것입니다.</p></div>
+
+      <div class="card card-top-content"><h3><span class="emoji">🏆</span>상위 콘텐츠</h3>
+        <div class="sub-link-box">💡 Detail한 유튜브 콘텐츠 분석은 <a href="https://taesung01.github.io/youtube-analysis-form/" target="_blank">[AX Insight팀] YouTube 동영상 분석 Agent</a> 로 진행해 주세요!</div>
+        <h4><span class="emoji">📺</span>주목할 유튜브 영상 (상위 3개)</h4> <div class="subsection-content"><ul><li><strong>1. 4만원에 이걸 살 수 있다고요?? 요즘 유행(?) 한다는 토스 단말기 마개조하기 ㅋㅋ (잇섭)</strong><span class="small-text">- 업로드: 2026.12.05 | 조회수: 1,111,073 | 좋아요: 4,490 | 댓글: 522</span> <div class="ai-comment" style="white-space: pre-wrap;"> <strong>[AI 요약]</strong><br> **영상 정보 요약**
+• 채널: 잇섭
+• 조회수: 1,111,073회
+• 좋아요: 4,490개
+• 댓글: 522개
+
+**주요 댓글**
+※ 가격 오르면 사지마세요!!! 벽돌될 수도 있고 특정 펌웨어는 개조가 막혔을 수도 있고 벽돌되면 못씁니다. 진짜 장난감으로 생각하고 사야해요 ㅋㅋ | 네이버스토어 잘찾아보면 아직 4에 파는 사람있음. 곧 없어지긴할듯 | 카메라에 터치까지??? ai api연결해서 내 ...
+
+**성과 분석**
+• 높은 관심도: 10만 회 이상 조회로 화제성 있는 콘텐츠
+• 좋아요 비율: 0.40% (시청자 반응 지표)
+
+*※ AI 요약이 준비되지 않아 기존 데이터를 바탕으로 생성된 요약입니다.* </div><a href="https://www.youtube.com/watch?v=fuVU8H27f28" target="_blank">영상 보기 &rarr;</a></li><li><strong>2. 그럼 지금까지 가짜 5G를 쓰기라도 했단 말이냐 (UNDERkg)</strong><span class="small-text">- 업로드: 2026.12.01 | 조회수: 760,296 | 좋아요: 4,462 | 댓글: 972</span> <div class="ai-comment" style="white-space: pre-wrap;"> <strong>[AI 요약]</strong><br> 📋 핵심 내용 요약
+
+
+🔹 전반부
+
+영상은 SKT와 LGU+가 5G 단독모드(SA) 서비스를 시작했다는 소식으로 도입부를 열며, 이로 인해 국내 이통3사가 모두 진짜 5G를
+지원하게 됐다고 설명합니다. 기존에는 NSA 방식이 주를 이루었기 때문에 '가짜 5G'라는 오해가 생길 수 있음을 지적하며 주제를 자연스럽게
+제시합니다. 이어서 SA 모드가 정확히 무엇인지, NSA와 어떻게 다른지를 간단히 비교하며 시청자의 이해를 돕는 내용으로 이어집니다.
+
+
+🔹 중반부
+
+중반부에서는 KT가 2021년부터 이미 SA를 지원해왔다는 사실을 언급하며, 진짜 5G의 조건과 기술적 배경을 자세히 설명합니다. SA 모드의
+장점으로 지연시간 감소, 더 높은 효율성, 새로운 서비스 지원 가능성을 구체적인 사례와 함께 제시하며, 왜 NSA가 아닌 SA가 진정한 5G인지
+논리적으로 전개합니다. 또한 SA 서비스를 이용하기 위한 단말기 및 네트워크 조건을 정리해 시청자가 실제로 적용 가능한지 판단할 수 있도록
+돕습니다.
+
+
+🔹 후반부
+
+후반부에서는 SA 모드 도입으로 인한 보안 우려와 인프라 투자 필요성 등 잠재적 단점을 솔직하게 다루며 균형 잡힌 시각을 제공합니다. 마지막으로
+전체 내용을 정리하며, SA가 단순한 업그레이드가 아니라 진정한 5G 시대의 시작임을 강조하고 향후 전망을 간단히 언급합니다. 영상은 시청자가
+5G SA에 대한 막연한 궁금증을 해소하고 실질적인 이해를 얻을 수 있도록 마무리됩니다.
+
+
+📝 결론 및 제언
+
+본 영상은 5G SA 모드 도입에 대한 기술적 설명과 통신사별 현황을 명확하게 정리한 콘텐츠로, 시청자가 '진짜 5G'의 의미를 이해하는 데
+유용합니다. SKT·LGU+·KT의 SA 전환 사실과 장단점을 균형 있게 다루어 정보 전달력이 높습니다. 다만 LG전자와는 직접적인 연관이
+없으며, 통신 네트워크 주제에 국한된 영상입니다. LG전자 제품·서비스 개선과 관련된 인사이트는 도출되지 않습니다. </div><a href="https://www.youtube.com/watch?v=xQRQj6MwBpw" target="_blank">영상 보기 &rarr;</a></li><li><strong>3. 1000평짜리 테크 쇼핑지옥ㅋㅋㅋ 구경만 5시간 쌉가능 [미국 마이크로센터] (주여니)</strong><span class="small-text">- 업로드: 2026.12.04 | 조회수: 352,993 | 좋아요: 1,319 | 댓글: 163</span> <div class="ai-comment" style="white-space: pre-wrap;"> <strong>[AI 요약]</strong><br> 📋 핵심 내용 요약
+
+
+🔹 전반부
+
+영상은 오스틴 마이크로센터 오프닝과 함께 시작하며, 1000평 규모의 대형 테크 매장을 소개합니다. 주연은 도착 당일 새로 오픈한 매장을 방문해
+조립 PC 부품과 게이밍 기어 코너를 먼저 탐색합니다. 레이싱 게임 용품과 그래픽카드 진열장을 보여주며 미국 전자상가의 독특한 쇼핑 분위기를
+전달합니다.
+
+
+🔹 중반부
+
+중반부에서는 키보드 코너, 애플 매장, 커스텀 PC 코너를 중심으로 상세한 제품 소개가 이어집니다. SSD·RAM 가격 비교와 3D 프린터
+코너를 통해 한국과 다른 가격 경쟁력 및 제품 다양성을 강조합니다. 오목교 전자상가 비트님과의 만남과 신박한 PC 케이스, 헤드폰 코너 등
+다양한 코너를 순서대로 둘러보며 실시간 쇼핑 체험을 공유합니다.
+
+
+🔹 후반부
+
+후반부는 스피커 코너와 마무리 장면으로 구성되어 전체 매장 투어를 정리합니다. 맥 스튜디오와 데스크테리어 용품 등 최종 추천 제품을 언급하며
+한국에도 이런 매장이 있으면 좋겠다는 의견을 제시합니다. 영상은 CreateWithUS 프로그램 참여 소감과 함께 시청자들의 댓글을 유도하며
+끝납니다.
+
+
+📝 결론 및 제언
+
+이 영상은 미국 마이크로센터의 대규모 테크 매장 투어 콘텐츠로, 조립 PC 부품, 키보드, 스피커 등 다양한 제품 코너를 소개하며 한국과 미국의
+쇼핑 환경 차이를 보여줍니다. 시청자는 해외 전자상가의 제품 다양성과 가격 경쟁력을 간접 체험할 수 있으며, 한국 시장에 대한 비교 인사이트를
+얻을 수 있습니다. LG전자와는 전혀 관련이 없어 별도 영향 분석은 생략합니다. </div><a href="https://www.youtube.com/watch?v=kqyrwg2nE7U" target="_blank">영상 보기 &rarr;</a></li></ul></div>
+
+        <h4><span class="emoji">📸</span>인스타그램 핫 포스트 (상위 3개)</h4> <div class="subsection-content"><ul><li><strong>1. Sony (Somewhere, a GPS is still recalculating the Rick Mitchell Special 🚗)</strong><span class="small-text">- 업로드: 2026.12.03 | 좋아요: 195,165 | 댓글: 357</span><a href="https://www.instagram.com/sony/" target="_blank">게시물 보기 &rarr;</a></li><li><strong>2. Miele (Use the good plates. Why not now? Engineered to protect what matters most, our Miele dishwashers will help you turn every day into an occasion.)</strong><span class="small-text">- 업로드: 2026.11.30 | 좋아요: 1,035 | 댓글: 14</span><a href="https://www.instagram.com/miele/" target="_blank">게시물 보기 &rarr;</a></li><li><strong>3. Carrier 캐리어 (캐리어 박사님의 150번째 생일잔치,
+K-Janchi에 숨겨진 비하인드 스토리! 🎂
+
+미국 박사님 생일인데 왜 한옥이었는지,
+입구에서는 왜 온도부터 맞히게 했는지,
+병풍 그림 속에는 왜 에어컨을 숨겼는지
+잔치 곳곳에 숨겨둔 비하인드를 풀어봤어요!
+
+알고 보면 더욱 재미있는 K-Janchi.
+카드뉴스를 넘겨 잔치에 숨겨진 이야기들을 만나보세요. 👀
+
+잔치는 끝났지만, 좋은 바람은 계속될 거예요.
+시원한 바람, 따뜻한 바람.
+좋은 바람은 사계절 내내, 캐리어 💙
+
+#Carrier #캐리어 #에너지솔루션)</strong><span class="small-text">- 업로드: 2026.12.03 | 좋아요: 979 | 댓글: 3</span><a href="https://www.instagram.com/Carrier_kr/" target="_blank">게시물 보기 &rarr;</a></li></ul></div>
+        <h4><span class="emoji">🔥</span>주요 경쟁사 콘텐츠 (상위 3개)</h4> <div class="subsection-content"><ul><li><strong>1. 기타: 이마트는 왜 자꾸 이런걸 만들까? 27인치 4K 태블릿+모니터가 59만원;;</strong><span class="small-text">- 채널: ITSub잇섭 | 업로드: 2026.11.25 | 조회수: 1,301,930 | 좋아요: 7,093 | 댓글: 1,373</span><a href="https://www.youtube.com/watch?v=gUem3y969uE" target="_blank">영상 보기 &rarr;</a></li><li><strong>2. 샤오미: 2026 알리 광군제 할인🔥 직접 고른 역대급 핫딜 35종ㅣQCY·보조배터리·태블릿·가전제품 등</strong><span class="small-text">- 채널: 발품파는남자 | 업로드: 2026.11.28 | 조회수: 1,118,611 | 좋아요: 5,113 | 댓글: 387</span><a href="https://www.youtube.com/watch?v=bXZKIlfkWVU" target="_blank">영상 보기 &rarr;</a></li><li><strong>3. 애플: 천만 원짜리 애플 모니터 세팅, 3분의 1 가격으로 맞췄습니다 (ASUS ProArt 5K·6K)</strong><span class="small-text">- 채널: 신동댕동 Shindongdengdong | 업로드: 2026.12.05 | 조회수: 204,717 | 좋아요: 241 | 댓글: 33</span><a href="https://www.youtube.com/watch?v=TF6G7j9Rta4" target="_blank">영상 보기 &rarr;</a></li></ul></div>
+      </div>
+
+      
+    <div class="card card-analysis"> <h3><span class="emoji">📈</span> 주간 YouTube 경쟁사 분석</h3> <h4 style="margin-top: 0; color: #333; background-color: transparent; border: none; padding-left: 0; border-bottom: 1px solid #eee; padding-bottom: 5px;">주요 경쟁사 동향 (Top 7 언급량 기준)</h4>
+      <table style="width:100%; border-collapse:collapse; font-size:13px;"><thead><tr style="background-color:#f1f3f5;"><th style="border: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-weight: 600; color: #495057;">브랜드</th><th style="border: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-weight: 600; color: #495057;">언급량</th><th style="border: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-weight: 600; color: #495057;">평균 조회수/좋아요</th><th style="border: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-weight: 600; color: #495057;">평균 좋아요/댓글</th><th style="border: 1px solid #dee2e6; padding: 10px 12px; text-align: left; font-weight: 600; color: #495057;">평균 댓글/참여율</th></tr></thead><tbody><tr style="background-color: #e9f5ff;"><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">LG (기준)</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">83</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">399.58</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">4.08</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">56.70</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">기타</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">256</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">267.65</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">4.35</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">175.35</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">삼성전자</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">58</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">308.03</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">1.83</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">52.13</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">애플</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">35</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">454.21</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">9.17</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">92.21</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">TCL</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">35</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">334.69</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">2.75</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">251.52</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">HP</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">31</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">330.46</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">3.59</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">80.43</td></tr><tr><td style="padding: 10px 12px; border: 1px solid #dee2e6; font-weight: 500; color: #333;">샤오미</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">31</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">300.79</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">5.55</td><td style="padding: 10px 12px; border: 1px solid #dee2e6;">383.69</td></tr></tbody></table>
+
+      <h4 style="margin-top: 20px; margin-bottom: 10px; color: #333; background-color: transparent; border: none; padding-left: 0; border-bottom: 1px solid #eee; padding-bottom: 5px;">주간 트렌드 분석</h4>
+      <p>**LG전자 주간 유튜브 트렌드 분석**
+
+이번 주 유튜브에서는 IT 리뷰어 ‘잇섭’과 ‘UNDERkg’이 압도적 상위를 차지하며 소비자들의 실제 제품 체험·비교 콘텐츠 수요가 매우 높았습니다. 반면 Sony는 인스타그램에서 강세를 보였으나, 유튜브에서는 경쟁사(이홈웨이, iQOO, 가성비 태블릿 리뷰어)들이 휴대용 모니터·태블릿 중심의 실용적·가성비 콘텐츠로 활발히 점유하고 있어, LG전자 역시 OLED·태블릿·휴대용 모니터 라인업에 대한 **실사용자 중심의 솔직 리뷰 전략**을 강화할 필요가 있습니다.</p>
+
+      <h4 style="margin-top: 20px; margin-bottom: 10px; color: #333; background-color: transparent; border: none; padding-left: 0; border-bottom: 1px solid #eee; padding-bottom: 5px;">분석 기반 추천사항</h4>
+      <ul style="margin: 0; padding-left: 20px; font-size: 13px; list-style-type: disc;"><li>**LG전자 소셜 미디어 전략 제안**</li><li></li><li><li>LG는 현재 언급량에서 삼성전자(58)보다 높은 83을 기록하고 있지만, 참여율(0.40%)은 삼성(0.62%)과 HP(0.61%)에 뒤처지고 있습니다. 따라서 제품 중심의 정적인 콘텐츠에서 벗어나, 사용자 참여를 극대화하는 UGC 캠페인(예: #MyLGStory)과 실시간 Q&A, 라이브 스트리밍을 주 2회 이상 진행하여 참여율을 0.55% 이상으로 끌어올립니다.</li></li><li></li><li><li>긍정율은 LG(94.72%)가 TCL(98.14%) 다음으로 높지만, 기타 브랜드(64.19%)와 삼성(67.78%) 대비 월등히 높은 수준입니다. 이 강점을 활용해 고객 후기와 실제 사용 장면을 중심으로 한 ‘진심 리뷰’ 시리즈를 Instagram Reels와 YouTube Shorts에 집중적으로 배포하고, TCL의 높은 긍정율에 대응하여 “프리미엄 디자인 & 지속가능성” 메시지를 강화합니다.</li></li><li></li><li><li>삼성과 HP가 높은 참여율을 보이는 가운데 LG는 상대적으로 낮은 참여율을 극복하기 위해, 인플루언서 및 크리에이터와의 협업을 확대합니다. 특히 가전·IT 제품을 일상적으로 사용하는 20~40대 라이프스타일 인플루언서 15팀을 선정해 ‘LG와 함께하는 스마트 홈 챌린지’ 콘텐츠를 제작·배포하고, 해시태그 이벤트와 경품 프로모션을 연계하여 바이럴 효과를 노립니다.</li></li></ul>
+
+      <div class="sub-link-box" style="margin-top: 20px;">🔗 <a href="https://taesung01.github.io/youtube-analysis-form/dashboard.html" target="_blank">주간 YouTube Trend 스냅샷 대시보드</a><br><span style="font-size: 12px; color: #555;">브랜드별 SNS 상세비교 지표는 위 대시보드를 참조하세요!</span></div>
+    </div>
+
+      <div class="card card-charts"><h3><span class="emoji">⚔️</span> 경쟁사 분석 차트</h3>
+        <div style="margin-bottom: 15px;">
+          <p class="table-caption">📊 브랜드별 SNS 언급량 비교</p>
+          <img src="https://quickchart.io/chart?c=%7B%22type%22%3A%22bar%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22%EA%B8%B0%ED%83%80%22%2C%22%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%22%2C%22%EC%95%A0%ED%94%8C%22%2C%22TCL%22%2C%22HP%22%2C%22%EC%83%A4%EC%98%A4%EB%AF%B8%22%2C%22Apple%22%5D%2C%22datasets%22%3A%5B%7B%22label%22%3A%22%EC%96%B8%EA%B8%89%EB%9F%89%22%2C%22data%22%3A%5B256%2C58%2C35%2C35%2C31%2C31%2C23%5D%7D%5D%7D%7D" alt="📊 브랜드별 SNS 언급량 비교" style="max-width: 100%; height: auto; border-radius: 5px; border: 1px solid #eee;">
+        </div>
+      
+        <div style="margin-bottom: 15px;">
+          <p class="table-caption">👀 브랜드별 SNS 참여율</p>
+          <img src="https://quickchart.io/chart?c=%7B%22type%22%3A%22bar%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22%EA%B8%B0%ED%83%80%22%2C%22%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%22%2C%22%EC%95%A0%ED%94%8C%22%2C%22TCL%22%2C%22HP%22%2C%22%EC%83%A4%EC%98%A4%EB%AF%B8%22%2C%22Apple%22%5D%2C%22datasets%22%3A%5B%7B%22label%22%3A%22%EC%B0%B8%EC%97%AC%EC%9C%A8(%25)%22%2C%22data%22%3A%5B%220.53%22%2C%220.62%22%2C%220.32%22%2C%220.45%22%2C%220.61%22%2C%220.48%22%2C%220.49%22%5D%7D%5D%7D%7D" alt="👀 브랜드별 SNS 참여율" style="max-width: 100%; height: auto; border-radius: 5px; border: 1px solid #eee;">
+        </div>
+      
+        <div style="margin-bottom: 15px;">
+          <p class="table-caption">🔥 브랜드별 긍정적 언급 비율</p>
+          <img src="https://quickchart.io/chart?c=%7B%22type%22%3A%22pie%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22%EA%B8%B0%ED%83%80%22%2C%22%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%22%2C%22%EC%95%A0%ED%94%8C%22%2C%22TCL%22%2C%22HP%22%2C%22%EC%83%A4%EC%98%A4%EB%AF%B8%22%2C%22Apple%22%5D%2C%22datasets%22%3A%5B%7B%22label%22%3A%22%EA%B8%8D%EC%A0%95%EC%A0%81%20%EC%96%B8%EA%B8%89%20%EB%B9%84%EC%9C%A8(%25)%22%2C%22data%22%3A%5B%2264.19%22%2C%2267.78%22%2C%2284.29%22%2C%2298.14%22%2C%2273.08%22%2C%2252.41%22%2C%2248.89%22%5D%7D%5D%7D%7D" alt="🔥 브랜드별 긍정적 언급 비율" style="max-width: 100%; height: auto; border-radius: 5px; border: 1px solid #eee;">
+        </div>
+      <p class="small-text">* 위 차트는 QuickChart.io를 통해 생성된 이미지이며, 세부 데이터는 <a href="https://taesung01.github.io/youtube-analysis-form/dashboard.html" target="_blank">주간 YouTube Trend 스냅샷</a> 대시보드를 참조하세요.</p></div>
+
+      <div class="card card-analysis"><h3><span class="emoji">📊</span>유튜브 시청자 반응 분석</h3>
+        <p class="table-caption">주요 지표 (IT/전자 유튜버 대상)</p><table><thead><tr><th>지표</th><th>값</th></tr></thead><tbody>
+        <tr><td>총 조회수</td><td>5,675,223</td></tr><tr><td>총 좋아요</td><td>26,327</td></tr>
+        <tr><td>총 댓글수</td><td>5,910</td></tr><tr><td>좋아요/조회수 비율</td><td>0.46%</td></tr>
+        </tbody></table><div class="ai-comment">**분석 코멘트:**
+
+- 조회수 대비 좋아요 비율 0.46%로 IT 전자 콘텐츠 중 다소 낮은 편이며, 시청자들의 적극적 호응이 부족함.
+- 댓글 수는 양호하나 전체 조회 대비 참여도가 낮아 콘텐츠가 큰 감흥을 주지 못한 것으로 보임.
+- LG전자는 제품의 차별화된 혁신성과 실사용 장점을 더 강렬하게 전달하는 콘텐츠 전략이 필요함.</div></div>
+
+      <div class="card card-analysis"><h3><span class="emoji">📅</span>요일별 게시 성과 분석</h3>
+        <p class="table-caption">유튜브 요일별 좋아요 분포 (IT/전자 유튜버)</p><table><thead><tr><th>요일</th><th>좋아요 수</th></tr></thead><tbody>
+        <tr><td>월요일</td><td>2,663 </td></tr><tr><td>화요일</td><td>7,591 <span class="highlight">(최고)</span></td></tr><tr><td>수요일</td><td>878 </td></tr><tr><td>목요일</td><td>4,853 </td></tr><tr><td>금요일</td><td>4,651 </td></tr><tr><td>토요일</td><td>5,691 </td></tr><tr><td>일요일</td><td>0 </td></tr>
+        </tbody></table><p class="table-caption" style="margin-top: 20px;">인스타그램 요일별 좋아요 분포</p><table><thead><tr><th>요일</th><th>좋아요 수</th></tr></thead><tbody>
+        <tr><td>월요일</td><td>1,122 </td></tr><tr><td>화요일</td><td>45,748 </td></tr><tr><td>수요일</td><td>6,122 </td></tr><tr><td>목요일</td><td>196,766 <span class="highlight">(최고)</span></td></tr><tr><td>금요일</td><td>123,730 </td></tr><tr><td>토요일</td><td>9,238 </td></tr><tr><td>일요일</td><td>0 </td></tr>
+        </tbody></table><div class="ai-comment">**최적 게시 전략 코멘트:**
+
+- 유튜브는 화요일에 좋아요가 가장 높아, 콘텐츠 업로드를 화요일로 집중하는 것이 효과적입니다.
+- 인스타그램은 목요일에 성과가 최고이므로, 주요 포스팅을 목요일에 배치하세요.
+- 화요일(유튜브)과 목요일(인스타그램)을 핵심 게시일로 정하고, 이틀에 집중해 콘텐츠를 배포하는 전략을 추천합니다.</div></div>
+
+      <div class="card card-comment"><h3><span class="emoji">📌</span>해시태그별 참여율 분석</h3>
+        <p class="table-caption">상위 해시태그별 참여율 </p><table><thead><tr><th>해시태그</th><th>참여율</th><th>좋아요</th></tr></thead><tbody>
+        <tr><td>#VoicesofGalaxy <span class="highlight">(최고)</span></td><td>0.09%</td><td>5,562</td></tr><tr><td>#New갤럭시구독한정</td><td>0.03%</td><td>1,912</td></tr>
+        <tr><td>#삼성AITV</td><td>0.02%</td><td>7,748</td></tr><tr><td>#GalaxyS25Ultra</td><td>0.02%</td><td>1,382</td></tr><tr><td>#스위치2출시</td><td>0.01%</td><td>350</td></tr></tbody></table>
+        <div class="ai-comment">해시태그 분석 데이터를 찾을 수 없습니다. (InstagramAnalysis 시트 확인 필요)</div>
+        <p class="small-text">* 참고: 실제 Detail한 해시태그 분석 결과는 첨부와 코멘트를 참조하세요.</p></div>
+
+      <div class="card card-comment"><h3><span class="emoji">💬</span>시청자 댓글 트렌드 분석</h3><p class="table-caption">댓글 감성 분석:</p>
+                      <div class="sentiment-bar-container">
+                        <div class="sentiment-bar sentiment-positive" style="width:12%" title="긍정 12%">12%</div>
+                        <div class="sentiment-bar sentiment-neutral" style="width:48%" title="중립 48%">48%</div>
+                        <div class="sentiment-bar sentiment-negative" style="width:40%" title="부정 40%">40%</div>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 15px; padding: 0 5px;">
+                        <span style="color: #2ecc71;">■ 긍정</span><span style="color: #f39c12;">■ 중립</span><span style="color: #e74c3c;">■ 부정</span>
+                      </div><p class="table-caption" style="margin-top: 25px;">주요 언급 키워드:</p><table><thead><tr><th>키워드</th><th>언급 횟수 (AI 추정)</th></tr></thead><tbody><tr>
+                                <td><span class="keyword-tag">5G</span></td>
+                                <td>18</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">보조배터리</span></td>
+                                <td>12</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">벽돌</span></td>
+                                <td>6</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">출퇴근</span></td>
+                                <td>5</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">소음</span></td>
+                                <td>5</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">LTE</span></td>
+                                <td>5</td>
+                              </tr><tr>
+                                <td><span class="keyword-tag">사기</span></td>
+                                <td>5</td>
+                              </tr></tbody></table><p class="small-text" style="margin-top: 5px;">* 언급 횟수는 AI 추정치입니다.</p><p class="table-caption" style="margin-top: 25px;">분석 대상 주요 영상 (상위 3개):</p>
+                      <ol class="comment-list"><li><a href="https://www.youtube.com/watch?v=fuVU8H27f28" target="_blank" title="4만원에 이걸 살 수 있다고요?? 요즘 유행(?) 한다는 토스 단말기 마개조하기 ㅋㅋ">4만원에 이걸 살 수 있다고요?? 요즘 유행(?) 한다는 토스 단말기 마개조하기 ㅋㅋ</a> (잇섭)</li><li><a href="https://www.youtube.com/watch?v=xQRQj6MwBpw" target="_blank" title="그럼 지금까지 가짜 5G를 쓰기라도 했단 말이냐">그럼 지금까지 가짜 5G를 쓰기라도 했단 말이냐</a> (UNDERkg)</li><li><a href="https://www.youtube.com/watch?v=kqyrwg2nE7U" target="_blank" title="1000평짜리 테크 쇼핑지옥ㅋㅋㅋ 구경만 5시간 쌉가능 [미국 마이크로센터]">1000평짜리 테크 쇼핑지옥ㅋㅋㅋ 구경만 5시간 쌉가능 [미국 마이크로센터]</a> (주여니)</li></ol><p class="table-caption" style="margin-top: 25px;">주요 질문/요청:</p>
+                      <ol class="comment-list"><li>탭으로 어떻게 만드나요</li><li>아이폰은 어떻게 사용함요?</li><li>근데 핸드폰 어떻게 방전 시켜용?</li><li>폴드8 보조배터리 추천해줘요</li><li>아이폰 미니용 보조배터리를 추천해주세요</li><li>패스스루기능도 있을까요?</li><li>이번 영상의 제작 및 공개 일정과 앤커 측의 라이브 판매 일정 사이에 사전 협의나 별도의 협업 관계가 있었는지 궁금합니다</li></ol><p class="small-text" style="margin-top: 15px;">* 참고: 상위 유튜브 영상의 댓글을 기반으로 분석한 결과입니다.</p></div><div class="card card-suggestion"><h3><span class="emoji">💡</span>다음 주를 위한 제안</h3>**제안 1**
+
+<p><strong>- [잇섭과 함께하는 LG 그램 실시간 리뷰 라이브]:</strong><br>인기 IT 유튜버 ‘잇섭’과 협업하여 다음 주 수요일 저녁 8시에 LG 그램 2025 신제품(그램 17, 그램 스타일)을 주제로 실시간 라이브 방송을 진행합니다. 잇섭이 실제로 제품을 들고 무게, 키보드 감성, 배터리 지속 시간을 직접 테스트하고, 시청자 실시간 댓글 질문에 즉석 답변하는 형식으로 구성합니다. 라이브 종료 후 하이라이트 영상을 LG전자 공식 유튜브와 인스타그램 릴스로 재편집하여 2차 확산을 유도합니다.</p>
+
+**제안 2**
+
+<p><strong>- [귀곰이 알려주는 LG 그램 vs 애플 맥북 비교 콘텐츠]:</strong><br>인기 IT 유튜버 ‘귀곰’에게 LG 그램 16과 애플 맥북 에어 M3를 직접 비교 테스트해 달라고 의뢰합니다. 무게, 발열, 디스플레이 화질, 실제 업무 생산성(한글, 엑셀, 포토샵)을 중심으로 솔직 비교 리뷰를 제작하고, LG 공식 채널에서 선공개 후 귀곰 본인 채널에도 업로드하는 크로스 프로모션을 진행합니다. 썸네일에는 “진짜 솔직히 말하면…”이라는 자극적인 문구를 사용하여 클릭률을 높입니다.</p>
+
+**제안 3**
+
+<p><strong>- [Sony 인스타그램 스타일로 LG 그램 & LG 울트라기어 감성 릴스 시리즈]:</strong><br>이번 주 인스타그램에서 가장 주목받은 Sony의 감성적이고 세련된 영상 스타일을 벤치마킹하여, LG 그램과 LG 울트라기어 노트북을 동일한 감성으로 촬영합니다. “도시 속 나만의 workspace”, “비 오는 날 창가에서 작업하기”, “한 손에 들어오는 자유”라는 테마로 3편의 15초 릴스를 제작해 LG전자 공식 인스타그램과 유튜브 쇼츠에 동시에 업로드합니다. 해시태그는 #LG그램 #WorkYourWay #GramLife를 사용하고, Sony를 언급하지 않으면서도 비슷한 바이브를 느끼게 하는 콘텐츠로 제작합니다.</p></div><div class="closing">이번 주 SNS 인사이트, 도움이 되셨나요? 추가로 궁금한 점이나 제안 있으면 언제든 말씀해주세요!<br>문의: AX Insight팀 (<a href="mailto:taesung01.lee@lge.com">taesung01.lee@lge.com</a>)<br><br><span style="font-size: 11px; color: #888;">P.S. 이 리포트는 AI 탐정이 자동 생성했어요! 문제가 있으면 테스에게 SOS!</span></div>
+      <p class="footer">이 리포트는 LG전자 AX Insight팀을 위해 자동 생성되었습니다.</p></div></body></html>
